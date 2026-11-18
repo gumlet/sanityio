@@ -24,13 +24,13 @@ A `200` response with an image `content-type` means the source can fetch the San
 
 ## Install
 
-Run this in the app that will import the plugin. A Studio and a separate frontend each need their own install.
+Run this in each app that imports the plugin. A Studio and a separate frontend each have their own `package.json`.
 
 ```bash
 npm install sanity-plugin-gumlet
 ```
 
-In a Studio, run it in the directory that contains `sanity.config.ts`. The URL builder has no required dependencies. The Studio preview uses `sanity`, `react`, and `react-dom`, which a Studio already has.
+In a Studio, run it in the directory that contains `sanity.config.ts`.
 
 ## Use it in Studio
 
@@ -94,11 +94,7 @@ Pass `projectId` or `dataset` in `gumletImage()` only when they should differ fr
 
 ## Use it on the frontend
 
-Install the package in the frontend, then build URLs from the image value returned by your query (`asset`, `crop`, and `hotspot`).
-
-```bash
-npm install sanity-plugin-gumlet
-```
+Build URLs from the image value returned by your query (`asset`, `crop`, and `hotspot`).
 
 ```ts
 import {createGumletUrlBuilder} from 'sanity-plugin-gumlet'
@@ -153,12 +149,6 @@ createGumletUrlBuilder({
 | `ignoreImageParams()`                                                         | skips the editor crop and hotspot     |
 
 Calling `mode`, `crop`, or `focalPoint` skips the automatic editor crop, matching `@sanity/image-url`.
-
-An asset id looks like `image-<id>-2000x1333-jpg`. The delivered file is:
-
-```text
-https://myproject.gumlet.io/images/<projectId>/<dataset>/<id>-2000x1333.jpg?width=800
-```
 
 ## Develop
 

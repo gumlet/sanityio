@@ -1,6 +1,6 @@
 import type {Rect} from './types'
 
-export interface HotspotRect {
+interface HotspotRect {
   left: number
   top: number
   right: number

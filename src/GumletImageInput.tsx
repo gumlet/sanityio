@@ -5,7 +5,7 @@ import type {GumletImagePluginConfig, SanityImageSource} from './types'
 
 const PREVIEW_WIDTH = 800
 
-export function GumletImageInput(props: ObjectInputProps & {gumlet: GumletImagePluginConfig}) {
+function GumletImageInput(props: ObjectInputProps & {gumlet: GumletImagePluginConfig}) {
   const {gumlet, ...inputProps} = props
   const client = useClient({apiVersion: '2026-11-16'})
   const clientConfig = client.config()

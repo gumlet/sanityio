@@ -41,7 +41,6 @@
     "format": "oxfmt",
     "link-watch": "plugin-kit link-watch",
     "lint": "oxlint",
-    "prepare": "npm run build",
     "prepublishOnly": "npm run build",
     "test": "node --import tsx --test src/*.test.ts",
     "watch": "pkg-utils watch --strict"
@@ -59,7 +58,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanity": "^6.23.0",
-    "styled-components": "^6.6.0",
     "tsx": "^4.20.6",
     "typescript": "^6.0.3"
   },
