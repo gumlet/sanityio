@@ -1,4 +1,4 @@
-# sanity-plugin-gumlet
+# @gumlet/sanityio
 
 Build [Gumlet](https://www.gumlet.com/) image URLs from Sanity image fields. Sanity keeps the original file. Gumlet fetches it from `https://cdn.sanity.io` and applies resize, crop, and format.
 
@@ -27,7 +27,13 @@ A `200` response with an image `content-type` means the source can fetch the San
 Run this in each app that imports the plugin. A Studio and a separate frontend each have their own `package.json`.
 
 ```bash
-npm install sanity-plugin-gumlet
+npm install @gumlet/sanityio
+```
+
+The same package can be installed from this repository:
+
+```bash
+npm install gumlet/sanityio
 ```
 
 In a Studio, run it in the directory that contains `sanity.config.ts`.
@@ -39,7 +45,7 @@ Add the plugin in `sanity.config.ts`. `projectId` and `dataset` are read from th
 ```ts
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
-import {gumletImage} from 'sanity-plugin-gumlet/studio'
+import {gumletImage} from '@gumlet/sanityio/studio'
 
 export default defineConfig({
   name: 'default',
@@ -97,7 +103,7 @@ Pass `projectId` or `dataset` in `gumletImage()` only when they should differ fr
 Build URLs from the image value returned by your query (`asset`, `crop`, and `hotspot`).
 
 ```ts
-import {createGumletUrlBuilder} from 'sanity-plugin-gumlet'
+import {createGumletUrlBuilder} from '@gumlet/sanityio'
 
 export const urlFor = createGumletUrlBuilder({
   gumletHost: 'https://myproject.gumlet.io',

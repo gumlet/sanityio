@@ -1,5 +1,5 @@
 {
-  "name": "sanity-plugin-gumlet",
+  "name": "@gumlet/sanityio",
   "version": "0.1.0",
   "description": "Build Gumlet image URLs from Sanity image fields, including crop and hotspot.",
   "keywords": [
@@ -29,7 +29,12 @@
     },
     "./package.json": "./package.json"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gumlet/sanityio.git"
+  },
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": "./dist/index.js",
       "./studio": "./dist/studio.js",
@@ -41,6 +46,7 @@
     "format": "oxfmt",
     "link-watch": "plugin-kit link-watch",
     "lint": "oxlint",
+    "prepare": "npm run build",
     "prepublishOnly": "npm run build",
     "test": "node --import tsx --test src/*.test.ts",
     "watch": "pkg-utils watch --strict"
