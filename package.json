@@ -46,7 +46,7 @@
     "format": "oxfmt",
     "link-watch": "plugin-kit link-watch",
     "lint": "oxlint",
-    "prepare": "npm run build",
+    "prepare": "pkg-utils build --strict --clean",
     "prepublishOnly": "npm run build",
     "test": "node --import tsx --test src/*.test.ts",
     "watch": "pkg-utils watch --strict"
